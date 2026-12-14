@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="李保成" />
+  <title>编程如此简单</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="libs/reveal.js-4.2.1/dist/reset.css">
+  <link rel="stylesheet" href="libs/reveal.js-4.2.1/dist/reveal.css">
+
+  <style type="text/css">
+    /* CSS from pandoc style.html() */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+            pre > code.sourceCode { white-space: pre; position: relative; }
+            pre > code.sourceCode > span { line-height: 1.25; }
+            pre > code.sourceCode > span:empty { height: 1.2em; }
+            .sourceCode { overflow: visible; }
+            code.sourceCode > span { color: inherit; text-decoration: inherit; }
+            div.sourceCode { margin: 1em 0; }
+            pre.sourceCode { margin: 0; }
+            @media screen {
+            div.sourceCode { overflow: auto; }
+            }
+            @media print {
+            pre > code.sourceCode { white-space: pre-wrap; }
+            pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+            }
+            pre.numberSource code
+              { counter-reset: source-line 0; }
+            pre.numberSource code > span
+              { position: relative; left: -4em; counter-increment: source-line; }
+            pre.numberSource code > span > a:first-child::before
+              { content: counter(source-line);
+                position: relative; left: -1em; text-align: right; vertical-align: baseline;
+                border: none; display: inline-block;
+                -webkit-touch-callout: none; -webkit-user-select: none;
+                -khtml-user-select: none; -moz-user-select: none;
+                -ms-user-select: none; user-select: none;
+                padding: 0 4px; width: 4em;
+                color: #aaaaaa;
+              }
+            pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+            div.sourceCode
+              {   }
+            @media screen {
+            pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+            }
+            code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+            code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+            code span.at { color: #7d9029; } /* Attribute */
+            code span.bn { color: #40a070; } /* BaseN */
+            code span.bu { color: #008000; } /* BuiltIn */
+            code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+            code span.ch { color: #4070a0; } /* Char */
+            code span.cn { color: #880000; } /* Constant */
+            code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+            code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+            code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+            code span.dt { color: #902000; } /* DataType */
+            code span.dv { color: #40a070; } /* DecVal */
+            code span.er { color: #ff0000; font-weight: bold; } /* Error */
+            code span.ex { } /* Extension */
+            code span.fl { color: #40a070; } /* Float */
+            code span.fu { color: #06287e; } /* Function */
+            code span.im { color: #008000; font-weight: bold; } /* Import */
+            code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+            code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+            code span.op { color: #666666; } /* Operator */
+            code span.ot { color: #007020; } /* Other */
+            code span.pp { color: #bc7a00; } /* Preprocessor */
+            code span.sc { color: #4070a0; } /* SpecialChar */
+            code span.ss { color: #bb6688; } /* SpecialString */
+            code span.st { color: #4070a0; } /* String */
+            code span.va { color: #19177c; } /* Variable */
+            code span.vs { color: #4070a0; } /* VerbatimString */
+            code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+              </style>
+
+  <link rel="stylesheet" href="libs/reveal.js-4.2.1/dist/theme/simple.css" id="theme">
+
+  <link rel="stylesheet" href="libs/reveal.js-4.2.1/plugin/chalkboard/style.css">
+  <link rel="stylesheet" href="libs/reveal.js-4.2.1/plugin/customcontrols/style.css">
+
+  <style type="text/css">
+  /* some tweaks to reveal css */
+    .reveal h1 { font-size: 2.0em; }
+    .reveal h2 { font-size: 1.5em;  }
+    .reveal h3 { font-size: 1.25em;	}
+    .reveal h4 { font-size: 1em;	}
+
+    .reveal .slides>section,
+    .reveal .slides>section>section {
+      padding: 0px 0px;
+    }
+    .reveal table {
+      border-width: 1px;
+      border-spacing: 2px;
+      border-style: dotted;
+      border-color: gray;
+      border-collapse: collapse;
+      font-size: 0.7em;
+    }
+
+    .reveal table th {
+      border-width: 1px;
+      padding-left: 10px;
+      padding-right: 25px;
+      font-weight: bold;
+      border-style: dotted;
+      border-color: gray;
+    }
+
+    .reveal table td {
+      border-width: 1px;
+      padding-left: 10px;
+      padding-right: 25px;
+      border-style: dotted;
+      border-color: gray;
+    }
+  </style>
+
+    <link rel="stylesheet" href="css\custom.css"/>
+    <script src="libs/header-attrs-2.29/header-attrs.js"></script>
+    <link href="libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">编程如此简单</h1>
+  <h2 class="author">李保成</h2>
+  <h3 class="date">2026年10月29日</h3>
+</section>
+
+<section>
+<section id="一走进信息学竞赛" class="title-slide slide level1">
+<h1>一、走进信息学竞赛</h1>
+
+</section>
+<section id="信息学竞赛到底在做什么" class="slide level2">
+<h2>信息学竞赛到底在做什么？</h2>
+<p>比赛时，每位选手面对：</p>
+<ul>
+<li><p>💻一台计算机</p></li>
+<li><p>📄几道需要解决的问题</p></li>
+<li><p>⏱️有限的时间</p></li>
+</ul>
+<div class="hint">
+<p>在有限时间内，根据题目设计出正确、有效的解决方法，并把它写成程序。</p>
+</div>
+</section>
+<section id="举个走迷宫" class="slide level2">
+<h2>举个🌰走迷宫</h2>
+<style>
+#maze-game{width:700px;margin:0 auto;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#222}
+#maze-game .maze-topbar{width:580px;height:40px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700}
+#maze-game .maze-right{display:flex;align-items:center;gap:18px}
+#maze-game #maze-status{font-size:18px;font-weight:500}
+#maze-game button{border:0;border-radius:8px;padding:7px 16px;font-size:16px;cursor:pointer;background:#e9edf5}
+#maze-game .maze-board{width:580px;height:580px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:5px}
+#maze-game .maze-cell{display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:38px;user-select:none}
+#maze-game .maze-wall{background:#222}
+#maze-game .maze-path{background:#eef1f6}
+#maze-game .maze-goal{background:#d9f7be}
+#maze-game .maze-robot{background:#dbeafe;outline:4px solid #3b82f6}
+#maze-game .maze-visited{box-shadow:inset 0 0 0 3px rgba(59,130,246,.18)}
+</style>
+
+<div id="maze-game">
+<div class="maze-topbar">
+<div>步数：<span id="maze-steps">0</span></div>
+<div class="maze-right">
+<span id="maze-status"></span>
+<button onclick="resetMaze()">重新开始</button>
+</div>
+</div>
+<div id="maze-board" class="maze-board"></div>
+</div>
+
+<script>
+const mazeGrid=[
+['S',0,0,1,0,0],
+[1,1,0,1,0,1],
+[0,0,0,0,0,1],
+[0,1,1,1,0,1],
+[0,0,0,1,0,0],
+[1,1,0,0,0,'E']
+];
+
+let mazeStart={r:0,c:0};
+let mazePos={...mazeStart};
+let mazeSteps=0;
+let mazeVisited=new Set(["0,0"]);
+
+function renderMaze(){
+const board=document.getElementById("maze-board");
+if(!board)return;
+board.innerHTML="";
+
+for(let r=0;r<mazeGrid.length;r++){
+for(let c=0;c<mazeGrid[r].length;c++){
+const value=mazeGrid[r][c];
+const cell=document.createElement("div");
+
+cell.className="maze-cell "+(value===1?"maze-wall":"maze-path");
+
+if(mazeVisited.has(`${r},${c}`)&&value!==1)cell.classList.add("maze-visited");
+
+if(value==="E"){
+cell.classList.add("maze-goal");
+cell.textContent="🏁";
+}
+
+if(r===mazePos.r&&c===mazePos.c){
+cell.classList.add("maze-robot");
+cell.textContent="🤖";
+}
+
+board.appendChild(cell);
+}
+}
+
+document.getElementById("maze-steps").textContent=mazeSteps;
+}
+
+function moveMaze(dr,dc){
+const nr=mazePos.r+dr;
+const nc=mazePos.c+dc;
+
+if(nr<0||nc<0||nr>=mazeGrid.length||nc>=mazeGrid[0].length)return;
+
+if(mazeGrid[nr][nc]===1){
+document.getElementById("maze-status").textContent="撞墙";
+return;
+}
+
+mazePos={r:nr,c:nc};
+mazeSteps++;
+mazeVisited.add(`${nr},${nc}`);
+
+document.getElementById("maze-status").textContent=
+mazeGrid[nr][nc]==="E"?"到达出口 ✓":"";
+
+renderMaze();
+}
+
+function resetMaze(){
+mazePos={...mazeStart};
+mazeSteps=0;
+mazeVisited=new Set(["0,0"]);
+document.getElementById("maze-status").textContent="";
+renderMaze();
+}
+
+document.addEventListener("keydown",function(event){
+const game=document.getElementById("maze-game");
+if(!game)return;
+
+const slide=game.closest("section");
+if(slide&&!slide.classList.contains("present"))return;
+
+let handled=true;
+
+if(event.key==="ArrowUp")moveMaze(-1,0);
+else if(event.key==="ArrowDown")moveMaze(1,0);
+else if(event.key==="ArrowLeft")moveMaze(0,-1);
+else if(event.key==="ArrowRight")moveMaze(0,1);
+else handled=false;
+
+if(handled){
+event.preventDefault();
+event.stopPropagation();
+event.stopImmediatePropagation();
+}
+},true);
+
+renderMaze();
+</script>
+</section>
+<section id="举个csp-j-2020-方格取数" class="slide level2">
+<h2>举个🌰[CSP-J 2020] 方格取数</h2>
+<style>
+#bear-game{width:700px;margin:0 auto;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#222}
+#bear-game .game-topbar{width:580px;height:40px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#bear-game .game-right{display:flex;align-items:center;gap:18px}
+#bear-game #bear-status{font-size:17px;font-weight:500}
+#bear-game button{border:0;border-radius:8px;padding:7px 16px;font-size:16px;cursor:pointer;background:#e9edf5}
+#bear-game .game-board{width:580px;height:580px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:4px}
+#bear-game .game-cell{position:relative;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#eef1f6;font-size:30px;font-weight:700;user-select:none}
+#bear-game .visited{background:#dbeafe}
+#bear-game .current{outline:4px solid #3b82f6}
+#bear-game .goal{background:#dcfce7}
+#bear-game .number{z-index:1}
+#bear-game .bear,#bear-game .flag{position:absolute;font-size:31px}
+#bear-game .bear{right:4px;bottom:2px}
+#bear-game .flag{right:3px;top:1px;font-size:25px}
+</style>
+
+<div id="bear-game">
+<div class="game-topbar">
+<div>总和：<span id="bear-sum">0</span></div>
+<div class="game-right">
+<span id="bear-status"></span>
+<button onclick="resetBear()">重新开始</button>
+</div>
+</div>
+<div id="bear-board" class="game-board"></div>
+</div>
+
+<script>
+const bearGrid=[
+[5,-8,6,4,-7,8],
+[9,7,-9,5,10,-6],
+[-4,8,12,-5,7,9],
+[6,-10,4,11,-8,5],
+[3,9,-6,8,6,-4],
+[7,-5,10,-7,9,15]
+];
+
+const bearStart={r:0,c:0};
+const bearGoal={r:5,c:5};
+
+let bearPos={...bearStart};
+let bearVisited=new Set(["0,0"]);
+let bearSum=bearGrid[0][0];
+let bearFinished=false;
+
+function renderBear(){
+const board=document.getElementById("bear-board");
+if(!board)return;
+board.innerHTML="";
+
+for(let r=0;r<6;r++){
+for(let c=0;c<6;c++){
+const cell=document.createElement("div");
+cell.className="game-cell";
+
+if(bearVisited.has(`${r},${c}`))cell.classList.add("visited");
+if(r===bearGoal.r&&c===bearGoal.c)cell.classList.add("goal");
+
+const number=document.createElement("span");
+number.className="number";
+number.textContent=bearGrid[r][c];
+cell.appendChild(number);
+
+if(r===bearGoal.r&&c===bearGoal.c){
+const flag=document.createElement("span");
+flag.className="flag";
+flag.textContent="🏁";
+cell.appendChild(flag);
+}
+
+if(r===bearPos.r&&c===bearPos.c){
+cell.classList.add("current");
+const bear=document.createElement("span");
+bear.className="bear";
+bear.textContent="🐻";
+cell.appendChild(bear);
+}
+
+board.appendChild(cell);
+}
+}
+
+document.getElementById("bear-sum").textContent=bearSum;
+}
+
+function moveBear(dr,dc){
+if(bearFinished)return;
+
+const nr=bearPos.r+dr;
+const nc=bearPos.c+dc;
+
+if(nr<0||nr>=6||nc<0||nc>=6){
+document.getElementById("bear-status").textContent="不能走出边界";
+return;
+}
+
+if(bearVisited.has(`${nr},${nc}`)){
+document.getElementById("bear-status").textContent="不能重复经过";
+return;
+}
+
+bearPos={r:nr,c:nc};
+bearVisited.add(`${nr},${nc}`);
+bearSum+=bearGrid[nr][nc];
+document.getElementById("bear-status").textContent="";
+
+if(nr===bearGoal.r&&nc===bearGoal.c){
+bearFinished=true;
+document.getElementById("bear-status").textContent="完成 ✓";
+}
+
+renderBear();
+}
+
+function resetBear(){
+bearPos={...bearStart};
+bearVisited=new Set(["0,0"]);
+bearSum=bearGrid[0][0];
+bearFinished=false;
+document.getElementById("bear-status").textContent="";
+renderBear();
+}
+document.addEventListener("keydown",function(event){
+const game=document.getElementById("bear-game");
+if(!game)return;
+
+const slide=game.closest("section");
+if(slide&&!slide.classList.contains("present"))return;
+
+if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
+
+event.preventDefault();
+event.stopPropagation();
+event.stopImmediatePropagation();
+
+if(event.key==="ArrowLeft")moveBear(0,-1);
+else if(event.key==="ArrowDown")moveBear(1,0);
+else if(event.key==="ArrowRight")moveBear(0,1);
+else if(event.key==="ArrowUp"){
+document.getElementById("bear-status").textContent="不能向上";
+}
+},true);
+
+renderBear();
+</script>
+</section>
+<section id="编程为什么好玩" class="slide level2">
+<h2>编程为什么好玩？</h2>
+<ul>
+<li><p>🧩 信息竞赛像解谜</p></li>
+<li><p>🚀 快乐来自创造</p></li>
+<li><p>🤖 让计算机完成很大的任务</p></li>
+<li><p>✅最开心的时刻 Accepted!</p></li>
+</ul>
+</section></section>
+<section>
+<section id="二计算机到底怎样工作" class="title-slide slide level1">
+<h1>二、计算机到底怎样工作？</h1>
+
+</section>
+<section id="和1" class="slide level2">
+<h2>0和1</h2>
+<pre class="text"><code>手机 / 电脑
+    ↓
+   芯片
+    ↓
+ 集成电路
+    ↓
+大量晶体管
+    ↓
+两种状态</code></pre>
+<div class="hint">
+<p>一个现代芯片里，可以有数十亿甚至更多晶体管</p>
+</div>
+</section>
+<section id="从0和1到我们每天用的软件" class="slide level2">
+<h2>从0和1到我们每天用的软件</h2>
+<pre class="text"><code>游戏 / 浏览器 / App
+        ↑
+      程序
+        ↑
+   编程语言
+        ↑
+   机器指令
+        ↑
+      0 和 1</code></pre>
+<p>程序员难道每天都写：</p>
+<pre class="text"><code>010011010101101……</code></pre>
+<p>当然不是。</p>
+</section>
+<section id="我们怎样和计算机交流" class="slide level2">
+<h2>我们怎样和计算机交流？</h2>
+<p>【例1.1】是一段程序，表达对大家的美好祝愿，即<code>Good Luck!</code>。</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp"># include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Good Luck!&quot;</span><span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>程序为什么要这样写？编程要遵循什么样的规则？这个程序编写后怎样让计算机运行呢？</p>
+</section>
+<section id="编程概念" class="slide level2">
+<h2>编程概念</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="100%" height="auto">
+  <rect width="1100" height="320" fill="#ffffff"/>
+
+  <!-- 方框：需求 -->
+  <rect x="50" y="60" width="180" height="160" rx="10" fill="#e6f7ff" stroke="#1890ff" stroke-width="2"/>
+  <text x="140" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">需求</text>
+  <text x="140" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="16" text-anchor="middle">对大家说</text>
+  <text x="140" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">"Good Luck!"</text>
+
+  <!-- 方框：程序 -->
+  <rect x="280" y="60" width="280" height="160" rx="10" fill="#f6ffed" stroke="#52c41a" stroke-width="2"/>
+  <text x="420" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">程序</text>
+
+  <!-- C++代码块 -->
+<text x="300" y="125" font-family="Consolas, monospace" font-size="13" text-anchor="start"># include &lt;bits/stdc++.h&gt;</text>
+<text x="300" y="140" font-family="Consolas, monospace" font-size="13" text-anchor="start">using namespace std;</text>
+<text x="300" y="155" font-family="Consolas, monospace" font-size="13" text-anchor="start">int main() </text>
+<text x="300" y="170" font-family="Consolas, monospace" font-size="13" text-anchor="start">{</text>
+<text x="310" y="185" font-family="Consolas, monospace" font-size="13" text-anchor="start">&nbsp;&nbsp;&nbsp;cout << "Good Luck!";</text>
+<text x="310" y="200" font-family="Consolas, monospace" font-size="13" text-anchor="start">&nbsp;&nbsp;&nbsp;return 0;</text>
+<text x="300" y="215" font-family="Consolas, monospace" font-size="13" text-anchor="start">}</text>
+
+  <!-- 方框：可执行文件 -->
+  <rect x="610" y="60" width="180" height="160" rx="10" fill="#fff2e8" stroke="#fa8c16" stroke-width="2"/>
+  <text x="700" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">可执行文件</text>
+  <text x="700" y="125" font-family="Consolas, monospace" font-size="14" text-anchor="middle">01010101 00110100</text>
+  <text x="700" y="150" font-family="Consolas, monospace" font-size="14" text-anchor="middle">10101100 00101111</text>
+  <text x="700" y="175" font-family="Consolas, monospace" font-size="14" text-anchor="middle">01010101 00110100</text>
+  <text x="700" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">(二进制机器码)</text>
+
+  <!-- 方框：输出 -->
+  <rect x="840" y="60" width="130" height="160" rx="10" fill="#f0f2f5" stroke="#8c8c8c" stroke-width="2"/>
+  <text x="905" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">输出</text>
+  <text x="905" y="135" font-family="Segoe UI, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold">Good Luck!</text>
+  <text x="905" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">(控制台输出)</text>
+
+  <!-- 箭头 + 标签：编程（从方框中间出发） -->
+  <line x1="230" y1="140" x2="270" y2="140" stroke="#555" stroke-width="2"/>
+  <polygon points="270,135 280,140 270,145" fill="#555"/>
+  <text x="255" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">编程</text>
+  
+  <!-- 箭头 + 标签：翻译（从方框中间出发） -->
+  <line x1="560" y1="140" x2="600" y2="140" stroke="#555" stroke-width="2"/>
+  <polygon points="600,135 610,140 600,145" fill="#555"/>
+  <text x="585" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">翻译</text>
+  
+  <!-- 箭头 + 标签：运行（从方框中间出发） -->
+  <line x1="790" y1="140" x2="830" y2="140" stroke="#555" stroke-width="2"/>
+  <polygon points="830,135 840,140 830,145" fill="#555"/>
+  <text x="815" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">运行</text>
+
+  <!-- 底部说明 -->
+  <text x="550" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555">程序运行流程：从需求到终端输出</text>
+</svg>
+
+<div class="hint">
+<p><strong>提示：</strong>
+在信息学奥赛中，比赛题目会清晰界定具体问题，参赛者需围绕这一问题，开展编程。</p>
+</div>
+</section>
+<section id="翻译" class="slide level2">
+<h2>翻译</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 260" width="100%" height="auto">
+  <rect width="950" height="260" fill="#ffffff"/>
+
+  <!-- 方框：程序（宽度从250增加到280，进一步加宽） -->
+  <rect x="100" y="40" width="280" height="180" rx="10" fill="#f6ffed" stroke="#52c41a" stroke-width="2"/>
+  <text x="240" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">C++程序</text>
+
+  <!-- 修改后的C++代码块（适配更宽方框） -->
+<text x="120" y="110" font-family="Consolas, monospace" font-size="13" text-anchor="start"># include &lt;bits/stdc++.h&gt;</text>
+<text x="120" y="130" font-family="Consolas, monospace" font-size="13" text-anchor="start">using namespace std;</text>
+<text x="120" y="145" font-family="Consolas, monospace" font-size="13" text-anchor="start">int main() </text>
+<text x="120" y="160" font-family="Consolas, monospace" font-size="13" text-anchor="start">{</text>
+<text x="130" y="175" font-family="Consolas, monospace" font-size="13" text-anchor="start">&nbsp;&nbsp;&nbsp;printf("Good Luck!");</text>
+<text x="130" y="190" font-family="Consolas, monospace" font-size="13" text-anchor="start">&nbsp;&nbsp;&nbsp;return 0;</text>
+<text x="120" y="205" font-family="Consolas, monospace" font-size="13" text-anchor="start">}</text>
+
+
+  <!-- 方框：可执行文件（同步右移保持平衡） -->
+  <rect x="530" y="40" width="200" height="180" rx="10" fill="#fff2e8" stroke="#fa8c16" stroke-width="2"/>
+  <text x="630" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold">可执行文件</text>
+  <text x="630" y="115" font-family="Consolas, monospace" font-size="14" text-anchor="middle">01010101 00110100</text>
+  <text x="630" y="140" font-family="Consolas, monospace" font-size="14" text-anchor="middle">10101100 00101111</text>
+  <text x="630" y="165" font-family="Consolas, monospace" font-size="14" text-anchor="middle">01010101 00110100</text>
+  <text x="630" y="190" font-family="Consolas, monospace" font-size="14" text-anchor="middle">......   ......</text>
+  <text x="630" y="215" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">(二进制机器码)</text>
+
+  <!-- 箭头 + 标签：编译/翻译（长度调整） -->
+  <line x1="380" y1="120" x2="520" y2="120" stroke="#555" stroke-width="2"/>
+  <polygon points="520,115 530,120 520,125" fill="#555"/>
+  <text x="450" y="105" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">翻译（编译）</text>
+
+  <!-- 底部说明（保持居中） -->
+  <text x="475" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555">C++程序通过编译生成可执行文件的过程</text>
+</svg>
+<div class="hint">
+<p><strong>提示：</strong>
+按照计算机语言所对应的规则，对所编写的程序进行解析的过程叫<strong>翻译</strong>。翻译可分为两种方式，一种叫<strong>解释</strong>，另一种叫<strong>编译</strong>。</p>
+</div>
+</section>
+<section id="编译型语言-vs-解释型语言" class="slide level2">
+<h2>编译型语言 vs 解释型语言</h2>
+<div class="hint">
+<p><strong>提示：</strong>
+按照计算机语言所对应的规则，对所编写的程序进行解析的过程叫<strong>翻译</strong>。
+翻译可分为两种方式，一种叫<strong>解释</strong>，是计算机对程序的指令翻译一句执行一句的行为，<strong>Python</strong>、<strong>JavaScript</strong>、<strong>MATLAB</strong>等属于解释型语言；另一种叫<strong>编译</strong>，是计算机对程序的全部指令一次性全部翻译后，再让计算机执行的行为，<strong>C</strong>、<strong>C++</strong>、<strong>Go</strong>、<strong>Fortran</strong>、<strong>Rust</strong>等属于编译型语言。</p>
+</div>
+<ol type="1">
+<li><p>这两种翻译方式哪个运行效率高？</p></li>
+<li><p>这两种翻译方式各有什么优点？</p></li>
+</ol>
+</section>
+<section id="程序结构" class="slide level2">
+<h2>程序结构</h2>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp"># include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Good Luck!&quot;</span><span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="hint">
+<p><strong>提示：</strong>
+<strong>头文件</strong>是程序对其他程序的引用。<strong>主函数</strong>是程序的入口，在C/C++中<code>return 0</code>表示程序正常结束。</p>
+</div>
+<div class="hint">
+<p><strong>提示：</strong>
+<strong>关键字</strong>是被语言设计者预先保留的特殊单词，它们具有固定的语法含义，用于构建程序的基本结构和逻辑。</p>
+</div>
+</section></section>
+<section>
+<section id="三我的第一个-c-程序" class="title-slide slide level1">
+<h1>三、我的第一个 C++ 程序</h1>
+
+</section>
+<section id="例1.1good-luck" class="slide level2">
+<h2>【例1.1】Good Luck</h2>
+<p>【例1.1】是一段程序，表达对大家的美好祝愿，即<code>Good Luck!</code>。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp"># include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Good Luck!&quot;</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ol type="1">
+<li>使用Dev-C++，运行【例1.1】。</li>
+<li>熟悉程序结构，尝试修改程序。</li>
+</ol>
+</section>
+<section id="例1.2算数表达式" class="slide level2">
+<h2>【例1.2】算数表达式</h2>
+<p>【例1.2】是一段程序，计算<code>1 + 1</code>的值，并把结果输出到屏幕。</p>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="pp"># include </span><span class="im">&lt;bits/stdc++.h&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> <span class="kw">namespace</span> std<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> <span class="dv">1</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</div>
+<div class="fragment column" style="width:48%;">
+<ol type="1">
+<li><p>修改【例1.2】，输出<code>3 - 4</code>的结果</p></li>
+<li><p>修改【例1.2】，输出<code>3 × 4</code>的结果</p></li>
+<li><p>修改【例1.2】，输出<code>8 ÷ 4</code>的结果</p></li>
+<li><p>修改【例1.2】，输出<code>8 MOD 5</code>的结果</p></li>
+<li><p>修改【例1.2】，输出<code>8 ÷ 5</code>的结果</p></li>
+</ol>
+</div>
+</section></section>
+<section>
+<section id="四能不能让程序每次接收不同的数据"
+class="title-slide slide level1">
+<h1>四、能不能让程序每次接收不同的数据？</h1>
+
+</section>
+<section id="例1.3年龄机器人" class="slide level2">
+<h2>【例1.3】年龄机器人</h2>
+<p>输入今年年龄，输出3年后的年龄。</p>
+<pre><code>输入：10
+输出：13</code></pre>
+<div class="fragment">
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> age<span class="op">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cin <span class="op">&gt;&gt;</span> age<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> age <span class="op">+</span> <span class="dv">3</span><span class="op">;</span></span></code></pre></div>
+</div>
+</section>
+<section id="例1.4-p1001-ab-problem" class="slide level2">
+<h2>【例1.4】 P1001 A+B Problem</h2>
+<p>输入两个数，输出它们的和。</p>
+<pre><code>输入：1 2
+输出：3</code></pre>
+<div class="fragment">
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">,</span> b<span class="op">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>cin <span class="op">&gt;&gt;</span> a <span class="op">&gt;&gt;</span> b<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a <span class="op">+</span> b<span class="op">;</span></span></code></pre></div>
+</div>
+</section>
+<section id="变量名尽量见名知意" class="slide level2">
+<h2>变量名尽量见名知意</h2>
+<ul>
+<li><p>只能用字母、数字下划线 _</p></li>
+<li><p>不能用数字开头</p></li>
+<li><p>不能用 C++
+关键字，比如<code>int</code>、<code>if</code>、<code>for</code></p></li>
+<li><p>区分大小写，<code>age</code> 和 Age 是两个不同名字</p></li>
+</ul>
+</section>
+<section id="例1.5变量的赋值与覆盖" class="slide level2">
+<h2>【例1.5】变量的赋值与覆盖</h2>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span></code></pre></div>
+</div>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">8</span><span class="op">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span></code></pre></div>
+</div>
+<div class="hint">
+<p><code>=</code>是赋值号：先计算右边的表达式，再把结果赋给左边的变量。</p>
+</div>
+</section>
+<section id="例1.6变量的更新" class="slide level2">
+<h2>【例1.6】变量的更新</h2>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span></code></pre></div>
+</div>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">+=</span> <span class="dv">3</span><span class="op">;</span> <span class="co">// a = a + 3</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>a <span class="op">*=</span> <span class="dv">2</span><span class="op">;</span> <span class="co">// a = a * 2</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span></code></pre></div>
+</div>
+</section>
+<section id="例1.7a-和-a-有什么不同" class="slide level2">
+<h2>【例1.7】<code>a++</code> 和 <code>++a</code> 有什么不同？*</h2>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>a<span class="op">++;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">++;</span></span></code></pre></div>
+</div>
+<div class="column" style="width:48%;">
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a<span class="op">;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>a<span class="op">++;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> a<span class="op">;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> <span class="op">++</span>a<span class="op">;</span></span></code></pre></div>
+</div>
+</section></section>
+<section>
+<section id="五顺序结构" class="title-slide slide level1">
+<h1>五、顺序结构</h1>
+<p>从上往下，一句接一句，就是顺序结构。</p>
+</section>
+<section id="遇到一道题我们怎么写程序" class="slide level2">
+<h2>遇到一道题，我们怎么写程序？</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <!-- 定义箭头标记 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000"/>
+    </marker>
+  </defs>
+  
+  <!-- 步骤1：分析问题（整体上移10） -->
+  <rect x="406" y="30" width="468" height="70" rx="10" ry="10" fill="white" stroke="#000" stroke-width="2.6"/>
+  <text x="640" y="65" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="red">一、分析问题</text>
+  <text x="640" y="90" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#000">(分析已知、未知)</text>
+  
+  <!-- 箭头1-2（间隔保持50px） -->
+  <line x1="640" y1="100" x2="640" y2="150" stroke="#000" stroke-width="2.6" marker-end="url(#arrowhead)"/>
+  
+  <!-- 步骤2：数据定义 -->
+  <rect x="406" y="150" width="468" height="70" rx="10" ry="10" fill="white" stroke="#000" stroke-width="2.6"/>
+  <text x="640" y="185" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="red">二、数据定义</text>
+  <text x="640" y="210" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#000">(已知未知的取名和类型)</text>
+  
+  <!-- 箭头2-3 -->
+  <line x1="640" y1="220" x2="640" y2="270" stroke="#000" stroke-width="2.6" marker-end="url(#arrowhead)"/>
+  
+  <!-- 步骤3：数据输入 -->
+  <rect x="406" y="270" width="468" height="70" rx="10" ry="10" fill="white" stroke="#000" stroke-width="2.6"/>
+  <text x="640" y="305" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="red">三、数据输入</text>
+  <text x="640" y="330" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#000">(输入已知)</text>
+  
+  <!-- 箭头3-4 -->
+  <line x1="640" y1="340" x2="640" y2="390" stroke="#000" stroke-width="2.6" marker-end="url(#arrowhead)"/>
+  
+  <!-- 步骤4：数据计算 -->
+  <rect x="406" y="390" width="468" height="70" rx="10" ry="10" fill="white" stroke="#000" stroke-width="2.6"/>
+  <text x="640" y="425" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="red">四、数据计算</text>
+  <text x="640" y="450" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#000">(①数学建模②设计算法)</text>
+  
+  <!-- 箭头4-5 -->
+  <line x1="640" y1="460" x2="640" y2="510" stroke="#000" stroke-width="2.6" marker-end="url(#arrowhead)"/>
+  
+  <!-- 步骤5：数据输出 -->
+  <rect x="406" y="510" width="468" height="70" rx="10" ry="10" fill="white" stroke="#000" stroke-width="2.6"/>
+  <text x="640" y="545" font-family="Arial, sans-serif" font-size="31" font-weight="bold" text-anchor="middle" fill="red">五、数据输出</text>
+  <text x="640" y="570" font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#000">(输出未知)</text>
+</svg>
+    
+</section>
+<section id="例1.8拆分三位数" class="slide level2">
+<h2>【例1.8】拆分三位数</h2>
+<p>输入一个三位数<code>n</code>，求它的个位、十位和百位。</p>
+<pre><code>输入：123
+输出：3 2 1</code></pre>
+<div class="fragment">
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> n<span class="op">;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>cin <span class="op">&gt;&gt;</span> n<span class="op">;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> ge<span class="op">,</span> shi<span class="op">,</span> bai<span class="op">;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>ge <span class="op">=</span> n <span class="op">%</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>shi <span class="op">=</span> n <span class="op">/</span> <span class="dv">10</span> <span class="op">%</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>bai <span class="op">=</span> n <span class="op">/</span> <span class="dv">100</span><span class="op">;</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>cout <span class="op">&lt;&lt;</span> ge <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> shi <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> bai<span class="op">;</span></span></code></pre></div>
+</div>
+</section>
+<section id="例1.9p5706-再分肥宅水" class="slide level2">
+<h2>【例1.9】P5706 再分肥宅水</h2>
+<p>现在有 t 毫升肥宅快乐水，要均分给 n 名同学。每名同学需要 2
+个杯子。现在想知道每名同学可以获得多少毫升饮料（严格精确到小数点后 3
+位），以及一共需要多少个杯子。</p>
+<pre><code>输入：500.0 3
+输出：166.667
+      6</code></pre>
+<div class="fragment">
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> t<span class="op">;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> n<span class="op">;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    cin <span class="op">&gt;&gt;</span> t <span class="op">&gt;&gt;</span> n<span class="op">;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> fixed <span class="op">&lt;&lt;</span> setprecision<span class="op">(</span><span class="dv">3</span><span class="op">)</span> <span class="op">&lt;&lt;</span> t <span class="op">/</span> n <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    cout <span class="op">&lt;&lt;</span> n <span class="op">*</span> <span class="dv">2</span> <span class="op">&lt;&lt;</span> endl<span class="op">;</span></span></code></pre></div>
+</div>
+</section></section>
+<section>
+<section id="六评测系统" class="title-slide slide level1">
+<h1>六、评测系统</h1>
+
+</section>
+<section id="oj-online-judge在线评测系统" class="slide level2">
+<h2>OJ = Online Judge，在线评测系统</h2>
+<p>读题 ↓ 本地写程序 ↓ 自己测试 ↓ 提交代码 ↓ 系统评测 ↓ 查看结果</p>
+</section>
+<section id="评测结果" class="slide level2">
+<h2>评测结果</h2>
+<p>AC Accepted 程序通过</p>
+<p>WA Wrong Answer 答案错误</p>
+<p>CE Compile Error 编译错误</p>
+</section>
+<section id="举个-洛谷-p1001-ab-problem" class="slide level2">
+<h2>举个🌰 洛谷 P1001 A+B Problem</h2>
+</section></section>
+    </div>
+  </div>
+
+  <script src="libs/reveal.js-4.2.1/dist/reveal.js"></script>
+  
+  <!-- reveal.js plugins -->
+  <script src="libs/reveal.js-4.2.1/plugin/chalkboard/plugin.js"></script>
+  <script src="libs/reveal.js-4.2.1/plugin/customcontrols/plugin.js"></script>
+  
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: true,
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+        // Can be used to limit the contexts in which the slide number appears
+        showSlideNumber: 'all',
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+        // Push each slide change to the browser history
+        // Implies `hash: true`
+        history: true,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: false,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Transition style
+        transition: 'fade', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'fade', // none/fade/slide/convex/concave/zoom
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+        height: 720,
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+
+        chalkboard: {
+          boardmarkerWidth: 4,
+          chalkWidth: 3,
+          readOnly: false,
+          theme: 'whiteboard',
+        },
+        customcontrols: {
+            controls: [
+            	{ icon: '<i class="fa fa-pen-square"></i>',
+            	  title: 'Toggle chalkboard (B)',
+            	  action: 'RevealChalkboard.toggleChalkboard();'
+            	},
+            	{ icon: '<i class="fa fa-pen"></i>',
+            	  title: 'Toggle notes canvas (C)',
+            	  action: 'RevealChalkboard.toggleNotesCanvas();'
+            	}
+            ]
+        },
+
+        // Optional reveal.js plugins
+        plugins: [
+          RevealChalkboard,
+          RevealCustomControls,
+        ]
+      });
+
+    </script>
+  <!-- dynamically load mathjax for compatibility with self-contained -->
+  <script>
+    (function () {
+      var script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+      document.getElementsByTagName("head")[0].appendChild(script);
+    })();
+  </script>
+
+<script>
+  (function() {
+    if (window.jQuery) {
+      Reveal.addEventListener( 'slidechanged', function(event) {  
+        window.jQuery(event.previousSlide).trigger('hidden');
+        window.jQuery(event.currentSlide).trigger('shown');
+      });
+    }
+  })();
+</script>
+
+
+  </body>
+</html>
