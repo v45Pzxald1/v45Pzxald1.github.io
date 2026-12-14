@@ -1,6 +1,6 @@
 ---
 # Display name
-title: l bc
+title: 李保成
 
 # Name pronunciation (optional)
 name_pronunciation: ''
@@ -36,134 +36,65 @@ profiles:
   - icon: at-symbol
     url: 'mailto:baocheng.li@hotmail.com'
     label: E-mail Me
-  # - icon: brands/x
-  #   url: https://twitter.com/AlexAIResearch
-  # - icon: brands/github
-  #   url: https://github.com/alexjohnsonai
-  # - icon: brands/linkedin
-  #   url: https://www.linkedin.com/in/alexjohnsonai/
-  # - icon: academicons/google-scholar
-  #   url: https://scholar.google.com/citations?user=alexjohnson
-  # - icon: academicons/orcid
-  #   url: https://orcid.org/0000-0002-1825-0097
 
 interests:
-  - Large Language Models
-  - Computer Vision
-  - Reinforcement Learning
-  - AI Ethics
-
-education:
-  - area: PhD Computer Science (AI Focus)
-    institution: Stanford University
-    date_start: 2015-09-01
-    date_end: 2019-06-30
-    summary: |
-      Thesis on _Scaling Laws for Neural Language Models_. Supervised by Prof. Andrew Ng. Published 5 papers in NeurIPS and ICML, with 2 best paper awards.
-    button:
-      text: 'Read Thesis'
-      url: 'https://example.com/thesis.pdf'
-  - area: MS Computer Science
-    institution: Carnegie Mellon University
-    date_start: 2013-09-01
-    date_end: 2015-05-31
-    summary: |
-      GPA: 4.0/4.0
-
-      Specialized in machine learning and robotics.
-  - area: BS Computer Science
-    institution: MIT
-    date_start: 2009-09-01
-    date_end: 2013-05-31
-    summary: |
-      GPA: 3.9/4.0
-
-      Minored in Mathematics. President of AI Club.
+  - 信息科技课程
+  - 图形化编程
+  - 人工智能启蒙
+  - 数据素养
 
 work:
-  - position: Senior AI Research Scientist
-    company_name: Meta AI
-    company_url: 'https://ai.meta.com/'
+  - position: 小学信息科技教师
+    company_name: 深圳高级中学（集团）北校区
+    company_url: 'https://www.cn-school.com/main/index.html'
     company_logo: ''
-    date_start: 2020-01-01
+    date_start: ''
     date_end: ''
-    summary: |2-
-      Leading research on multimodal AI systems. Contributed to Llama 2 and other open-source models. 50+ citations in 3 years.
-  - position: AI Research Intern
-    company_name: OpenAI
-    company_url: 'https://openai.com/'
-    company_logo: ''
-    date_start: 2019-06-01
-    date_end: 2019-12-31
-    summary: |
-      Worked on GPT-3 scaling. Co-authored paper on prompt engineering.
+    summary: |-
+      负责小学信息科技课程教学、编程社团指导与人工智能科普活动，开发图形化编程、数据探究等互动课件。
 
 # Skills
 # Add your own SVG icons to `assets/media/icons/`
 skills:
-  - name: Technical Skills
+  - name: 教学技能
     items:
-      - name: Python & PyTorch
+      - name: 图形化编程（Scratch）
         description: ''
-        percent: 95
+        percent: 90
         icon: code-bracket
-      - name: Machine Learning
+      - name: Python 编程
         description: ''
-        percent: 100
+        percent: 85
         icon: chart-bar
-      - name: Cloud Computing (AWS/GCP)
+      - name: 互动课件与数据处理
         description: ''
         percent: 85
         icon: cloud
-  - name: Hobbies
+  - name: 兴趣方向
     color: '#eeac02'
     color_border: '#f0bf23'
     items:
-      - name: Hiking in the Rockies
-        description: ''
-        percent: 80
-        icon: person-simple-walk
-      - name: Building Custom PCs
+      - name: 编程教育
         description: ''
         percent: 90
+        icon: person-simple-walk
+      - name: 人工智能
+        description: ''
+        percent: 85
         icon: cpu-chip
-      - name: Sci-Fi Reading
+      - name: 阅读
         description: ''
         percent: 70
         icon: book-open
 
 languages:
-  - name: English
+  - name: 中文
     percent: 100
-  - name: Spanish
-    percent: 50
+  - name: 英语
+    percent: 60
 
-# Awards.
-#   Add/remove as many awards below as you like.
-#   Only `title`, `awarder`, and `date` are required.
-#   Begin multi-line `summary` with YAML's `|` or `|2-` multi-line prefix and indent 2 spaces below.
-awards:
-  - title: Best Paper Award
-    url: https://neurips.cc/
-    date: '2022-12-01'
-    awarder: NeurIPS
-    icon: hero/trophy
-    summary: |
-      Awarded for groundbreaking work on efficient training of large models.
-  - title: AI Innovation Grant
-    url: https://www.nsf.gov/
-    date: '2021-06-15'
-    awarder: National Science Foundation
-    icon: hero/currency-dollar
-    summary: |
-      $500,000 grant for research in ethical AI development.
-  - title: Outstanding PhD Thesis
-    url: https://www.stanford.edu/
-    date: '2019-06-30'
-    awarder: Stanford University
-    icon: hero/academic-cap
-    summary: |
-      Recognized for contributions to scaling laws in deep learning.
 ---
 
-Alex Johnson is a Senior AI Research Scientist at Meta AI, where he leads groundbreaking work on large language models and multimodal systems. His research has been published in top conferences like NeurIPS and ICML, with over 10,000 citations. Alex is passionate about pushing the boundaries of AI while ensuring ethical development. Outside of work, he enjoys hiking in the Rockies, building custom PCs, and mentoring the next generation of AI talent.
+李保成，深圳高级中学（集团）北校区小学信息科技教师，负责信息科技课程与编程社团教学。
+
+他关注图形化编程、人工智能启蒙与数据素养教育，制作了一系列可交互的课堂课件与学习活动，希望让学生在动手实践中理解技术、表达创意。这里有他的教学资源、课程记录与日常分享。

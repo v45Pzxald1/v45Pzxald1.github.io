@@ -14,10 +14,6 @@ sections:
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: admin
       text: ''
-      # Show a call-to-action button under your biography? (optional)
-      button:
-        text: Download CV
-        url: uploads/resume.pdf
       headings:
         about: ''
         education: ''
@@ -31,14 +27,14 @@ sections:
         shape: circle # Options: circle (default), square, rounded
   - block: markdown
     content:
-      title: '📚 My Research'
+      title: '📚 关于我的教学'
       subtitle: ''
       text: |-
-        Use this area to speak to your mission. I'm a research scientist in the Moonshot team at DeepMind. I blog about machine learning, deep learning, and moonshots.
+        我是一名小学信息科技教师，任教于深圳高级中学（集团）北校区，负责信息科技课程与编程社团教学。
 
-        I apply a range of qualitative and quantitative methods to comprehensively investigate the role of science and technology in the economy.
+        我关注图形化编程、人工智能启蒙与数据素养教育，制作了一系列可交互的课堂课件与学习活动，希望让学生在动手实践中理解技术、表达创意。
 
-        Please reach out to collaborate 😃
+        欢迎交流与合作 😃
     design:
       columns: '1'
   - block: collection
